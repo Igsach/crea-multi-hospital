@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard (Demo) | Crea Hospital (Demo)</title>
+  <meta name="description" content="Synthetic demonstration Hospital Admin Dashboard for Crea Hospital." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Admin Dashboard (Demo)</span></div>
+        <span class="eyebrow demo">Hospital Management Demonstration Interface</span>
+        <h1>Hospital Admin Dashboard (Demo)</h1>
+        <p>Interactive management showcase for dashboard statistics, appointment requests, doctors, and departments using synthetic demo records.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container dash-grid">
+        <aside class="dash-sidebar">
+          <strong style="display:block; margin-bottom:10px; color:var(--navy);">Admin Modules</strong>
+          <button class="dash-tab active" data-panel="admStats">📊 Dashboard Statistics</button>
+          <button class="dash-tab" data-panel="admRequests">📅 Appointment Requests</button>
+          <button class="dash-tab" data-panel="admDoctors">👨‍⚕️ Doctor Management</button>
+          <button class="dash-tab" data-panel="admDepts">🏥 Department Management</button>
+        </aside>
+
+        <div>
+          <!-- STATS -->
+          <div id="admStats" class="dash-panel">
+            <div class="grid-4" style="margin-bottom:24px;">
+              <div class="card"><strong style="font-size:1.7rem; color:var(--royal);" id="statTotalReq">5</strong><p>Demo Requests</p></div>
+              <div class="card"><strong style="font-size:1.7rem; color:var(--teal);" id="statConfirmed">2</strong><p>Confirmed (Demo)</p></div>
+              <div class="card"><strong style="font-size:1.7rem; color:var(--navy);">14</strong><p>Active Departments</p></div>
+              <div class="card"><strong style="font-size:1.7rem; color:var(--navy);">14</strong><p>Demo Doctors Listed</p></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Hospital Operations Overview (Synthetic Demo)</h3>
+              <p style="color:var(--text-muted);">Use the sidebar tabs to approve or cancel simulated appointment requests, inspect specialist schedules, or review department readiness. Any appointment submitted via the Appointment Booking page automatically appears here.</p>
+            </div>
+          </div>
+
+          <!-- REQUESTS -->
+          <div id="admRequests" class="dash-panel" style="display:none;">
+            <div class="card">
+              <h3 style="margin-bottom:14px;">Appointment Request Management (Interactive Demo)</h3>
+              <div class="table-wrap" style="box-shadow:none;">
+                <table>
+                  <thead><tr><th>Ref ID</th><th>Patient (Demo)</th><th>Department</th><th>Doctor</th><th>Slot</th><th>Status</th><th>Action</th></tr></thead>
+                  <tbody id="admReqBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- DOCTORS -->
+          <div id="admDoctors" class="dash-panel" style="display:none;">
+            <div class="card">
+              <h3 style="margin-bottom:14px;">Doctor Roster Management (Demo)</h3>
+              <div class="table-wrap" style="box-shadow:none;">
+                <table>
+                  <thead><tr><th>Doctor</th><th>Department</th><th>Demo Credentials</th><th>OPD Schedule</th></tr></thead>
+                  <tbody id="admDocBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- DEPARTMENTS -->
+          <div id="admDepts" class="dash-panel" style="display:none;">
+            <div class="card">
+              <h3 style="margin-bottom:14px;">Department Management (14 Specialities)</h3>
+              <div class="table-wrap" style="box-shadow:none;">
+                <table>
+                  <thead><tr><th>Department</th><th>OPD Location & Hours</th><th>Services Listed</th><th>Page</th></tr></thead>
+                  <tbody id="admDeptBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.CREA_HOSP_DATA;
+      let localReqs = [];
+      try { localReqs = JSON.parse(localStorage.getItem("crea_hosp_demo_requests") || "[]"); } catch (_) {}
+
+      let requests = [...localReqs, ...D.demoAdminRequests.map(x => ({ ...x }))];
+
+      function renderRequests() {
+        document.getElementById("statTotalReq").textContent = requests.length;
+        document.getElementById("statConfirmed").textContent = requests.filter(r => r.status === "Confirmed").length;
+
+        const tbody = document.getElementById("admReqBody");
+        tbody.innerHTML = requests.map((r, i) => `
+          <tr>
+            <td><strong>${r.id}</strong></td>
+            <td>${r.patient}</td>
+            <td>${r.dept}</td>
+            <td>${r.doctor}</td>
+            <td>${r.date} • ${r.time}</td>
+            <td><span class="status-pill ${r.status.toLowerCase()}">${r.status}</span></td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-teal btn-sm" data-act="confirm" data-idx="${i}">Approve</button>
+              <button class="btn btn-outline btn-sm" data-act="cancel" data-idx="${i}">Cancel</button>
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll("button[data-act]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.idx);
+            requests[idx].status = btn.dataset.act === "confirm" ? "Confirmed" : "Cancelled";
+            renderRequests();
+          });
+        });
+      }
+
+      document.getElementById("admDocBody").innerHTML = D.doctors.map(doc => `
+        <tr>
+          <td><strong>${doc.name}</strong></td>
+          <td>${doc.department}</td>
+          <td>${doc.qualification}</td>
+          <td>${doc.schedule}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("admDeptBody").innerHTML = D.departments.map(d => `
+        <tr>
+          <td><strong>${d.icon} ${d.name}</strong></td>
+          <td>${d.consultation}</td>
+          <td>${d.services.length} Services</td>
+          <td><a href="departments/${d.id}.html" class="btn btn-outline btn-sm">Open</a></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".dash-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".dash-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".dash-panel").forEach(p => p.style.display = "none");
+          document.getElementById(btn.dataset.panel).style.display = "block";
+        });
+      });
+
+      renderRequests();
+    });
+  </script>
+</body>
+</html>

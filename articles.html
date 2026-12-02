@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News & Health Articles | Crea Hospital (Demo)</title>
+  <meta name="description" content="Read health education articles and demo hospital news from Crea Hospital." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>News & Health Articles</span></div>
+        <h1>News & Health Education Articles</h1>
+        <p>Informational wellness articles and demonstration hospital updates. Content is educational only and not a substitute for medical advice.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2" id="articlesGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("articlesGrid").innerHTML = window.CREA_HOSP_DATA.articles.map(a => `
+        <article class="card card-media">
+          <div class="card-media-img"><img src="${a.img}" alt="${a.title}" loading="lazy" /></div>
+          <div class="card-media-body">
+            <span class="eyebrow teal" style="width:fit-content;">${a.cat} • ${a.date}</span>
+            <h2 style="font-size:1.3rem; margin-bottom:10px;">${a.title}</h2>
+            <p>${a.excerpt}</p>
+          </div>
+        </article>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

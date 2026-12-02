@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Portal (Demo) | Crea Hospital (Demo)</title>
+  <meta name="description" content="Synthetic demonstration Patient Portal for Crea Hospital." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Patient Portal (Demo)</span></div>
+        <span class="eyebrow demo">Synthetic Demo Account — No Real Patient Data</span>
+        <h1>Patient Portal Demo</h1>
+        <p>Interactive demonstration of patient appointment overview, visit history, and profile information using synthetic records.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container dash-grid">
+        <aside class="dash-sidebar">
+          <strong style="display:block; margin-bottom:10px; color:var(--navy);">Portal Navigation</strong>
+          <button class="dash-tab active" data-panel="ptOverview">📅 Appointment Overview</button>
+          <button class="dash-tab" data-panel="ptHistory">🗂️ Appointment History</button>
+          <button class="dash-tab" data-panel="ptProfile">👤 Patient Information</button>
+          <a href="appointments.html" class="btn btn-primary btn-sm" style="width:100%; margin-top:12px;">+ New Demo Request</a>
+        </aside>
+
+        <div>
+          <div id="ptOverview" class="dash-panel">
+            <div class="grid-3" style="margin-bottom:24px;">
+              <div class="card"><strong style="font-size:1.6rem; color:var(--royal);" id="ptUpcomingCount">2</strong><p>Upcoming Demo Visits</p></div>
+              <div class="card"><strong style="font-size:1.6rem; color:var(--teal);">3</strong><p>Past Demo Visits</p></div>
+              <div class="card"><strong style="font-size:1.1rem; color:var(--navy);">Dr. Vikram Shah (Demo)</strong><p>Primary Physician</p></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:14px;">Upcoming Appointments & Recent Browser Requests</h3>
+              <div class="table-wrap" style="box-shadow:none;">
+                <table>
+                  <thead><tr><th>Ref ID</th><th>Date & Time</th><th>Department</th><th>Doctor</th><th>Status</th></tr></thead>
+                  <tbody id="ptUpcomingBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="ptHistory" class="dash-panel" style="display:none;">
+            <div class="card">
+              <h3 style="margin-bottom:14px;">Synthetic Appointment History</h3>
+              <div class="table-wrap" style="box-shadow:none;">
+                <table>
+                  <thead><tr><th>Ref ID</th><th>Date</th><th>Department</th><th>Doctor</th><th>Summary</th><th>Status</th></tr></thead>
+                  <tbody id="ptHistoryBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div id="ptProfile" class="dash-panel" style="display:none;">
+            <div class="card">
+              <span class="eyebrow demo">Synthetic Record Only</span>
+              <h3 style="margin-bottom:16px;">Patient Information</h3>
+              <div class="grid-2" id="ptProfileGrid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const P = window.CREA_HOSP_DATA.demoPatientPortal;
+      let localReqs = [];
+      try { localReqs = JSON.parse(localStorage.getItem("crea_hosp_demo_requests") || "[]"); } catch (_) {}
+
+      const upcoming = [
+        ...localReqs.map(r => ({ ref: r.id, date: r.date, time: r.time, dept: r.dept, doctor: r.doctor, status: r.status })),
+        ...P.upcoming
+      ];
+      document.getElementById("ptUpcomingCount").textContent = upcoming.length;
+
+      document.getElementById("ptUpcomingBody").innerHTML = upcoming.map(u => `
+        <tr>
+          <td><strong>${u.ref}</strong></td>
+          <td>${u.date} • ${u.time}</td>
+          <td>${u.dept}</td>
+          <td>${u.doctor}</td>
+          <td><span class="status-pill ${u.status.toLowerCase()}">${u.status}</span></td>
+        </tr>
+      `).join("");
+
+      document.getElementById("ptHistoryBody").innerHTML = P.history.map(h => `
+        <tr>
+          <td><strong>${h.ref}</strong></td>
+          <td>${h.date}</td>
+          <td>${h.dept}</td>
+          <td>${h.doctor}</td>
+          <td>${h.summary}</td>
+          <td><span class="status-pill completed">${h.status}</span></td>
+        </tr>
+      `).join("");
+
+      const info = P.patient;
+      document.getElementById("ptProfileGrid").innerHTML = `
+        <div class="card" style="background:var(--bg-soft);"><strong>Demo Patient ID</strong><p>${info.id}</p></div>
+        <div class="card" style="background:var(--bg-soft);"><strong>Full Name</strong><p>${info.name}</p></div>
+        <div class="card" style="background:var(--bg-soft);"><strong>Age / Gender</strong><p>${info.ageGender}</p></div>
+        <div class="card" style="background:var(--bg-soft);"><strong>Blood Group</strong><p>${info.bloodGroup}</p></div>
+        <div class="card" style="background:var(--bg-soft);"><strong>Demo Phone</strong><p>${info.phone}</p></div>
+        <div class="card" style="background:var(--bg-soft);"><strong>Demo Email</strong><p>${info.email}</p></div>
+      `;
+
+      document.querySelectorAll(".dash-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".dash-tab").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".dash-panel").forEach(p => p.style.display = "none");
+          document.getElementById(btn.dataset.panel).style.display = "block";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

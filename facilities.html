@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hospital Facilities | Crea Hospital (Demo)</title>
+  <meta name="description" content="Explore all 10 hospital facilities at Crea Hospital (Demo)." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Hospital Facilities</span></div>
+        <h1>Hospital Facilities & Infrastructure</h1>
+        <p>Showcasing ICU, Emergency Department, Operation Theatres, Diagnostic Imaging, Pharmacy, Ambulance Services, Patient Rooms, Specialized Intensive Care, Laboratory, and Cafeteria (Demo).</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-3" id="allFacilitiesGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("allFacilitiesGrid").innerHTML = window.CREA_HOSP_DATA.facilities.map(f => `
+        <div class="card card-media">
+          <div class="card-media-img"><img src="${f.img}" alt="${f.name}" loading="lazy" /></div>
+          <div class="card-media-body">
+            <span class="eyebrow teal" style="width:fit-content; font-size:0.72rem;">${f.tag}</span>
+            <h3>${f.name}</h3>
+            <p>${f.desc}</p>
+          </div>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

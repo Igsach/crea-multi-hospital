@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neurology Department | Crea Hospital (Demo)</title>
+  <meta name="description" content="Neurology department services, demo specialists, facilities, and FAQs at Crea Hospital." />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <script>window.CREA_BASE = "../";</script>
+  <div id="site-header-mount"></div>
+
+  <main>
+    <div id="departmentDetailMount"></div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.renderDepartmentPage("neurology");
+    });
+  </script>
+</body>
+</html>

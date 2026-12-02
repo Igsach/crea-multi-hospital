@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Checkup Packages | Crea Hospital (Demo)</title>
+  <meta name="description" content="Sample preventive health checkup packages at Crea Hospital (Demo)." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Health Checkup Packages</span></div>
+        <h1>Preventive Health Checkup Packages (Sample)</h1>
+        <p>Sample preventive screening packages designed for proactive wellness. Pricing and inclusions shown are illustrative demo figures.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container grid-2" id="packagesGrid"></div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("packagesGrid").innerHTML = window.CREA_HOSP_DATA.packages.map(p => `
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+              <span class="eyebrow teal" style="margin:0;">${p.ideal}</span>
+              <strong style="font-size:1.3rem; color:var(--royal);">${p.price}</strong>
+            </div>
+            <h2 style="font-size:1.45rem; margin-bottom:10px;">${p.name}</h2>
+            <ul class="check-list">
+              ${p.tests.map(t => `<li>${t}</li>`).join("")}
+            </ul>
+          </div>
+          <a href="appointments.html?dept=general-medicine" class="btn btn-primary">Request Package Slot (Demo)</a>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

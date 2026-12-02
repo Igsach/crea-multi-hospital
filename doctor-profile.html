@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doctor Profile | Crea Hospital (Demo)</title>
+  <meta name="description" content="Individual demonstration doctor profile at Crea Hospital." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <div id="doctorProfileMount"></div>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.CREA_HOSP_DATA;
+      const id = new URLSearchParams(window.location.search).get("id");
+      const doc = D.doctors.find(x => x.id === id) || D.doctors[0];
+      document.title = `${doc.name} | Crea Hospital (Demo)`;
+
+      document.getElementById("doctorProfileMount").innerHTML = `
+        <section class="page-banner">
+          <div class="container">
+            <div class="breadcrumb"><a href="index.html">Home</a> / <a href="doctors.html">Doctors</a> / <span>${doc.name}</span></div>
+            <span class="eyebrow demo">Fictional Demonstration Doctor Profile</span>
+            <h1>${doc.name}</h1>
+            <p>${doc.specialization} • Department of ${doc.department}</p>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container split" style="align-items:start;">
+            <div class="card card-media">
+              <div class="card-media-img" style="aspect-ratio:4/4;"><img src="${doc.img}" alt="${doc.name}" /></div>
+              <div class="card-media-body">
+                <h3>${doc.name}</h3>
+                <p style="color:var(--royal); font-weight:600;">${doc.qualification}</p>
+                <p style="margin-top:8px;">🕒 ${doc.schedule}</p>
+              </div>
+            </div>
+
+            <div class="card" style="padding:34px;">
+              <span class="eyebrow teal">Profile Overview</span>
+              <h2 style="margin-bottom:14px;">About ${doc.name}</h2>
+              <p style="color:var(--text-muted); margin-bottom:20px;">${doc.bio}</p>
+
+              <div class="grid-2" style="gap:14px; margin-bottom:24px;">
+                <div class="card" style="padding:16px; background:var(--bg-soft);"><strong>Department</strong><p>${doc.department}</p></div>
+                <div class="card" style="padding:16px; background:var(--bg-soft);"><strong>Experience</strong><p>${doc.experience}</p></div>
+                <div class="card" style="padding:16px; background:var(--bg-soft);"><strong>Languages Spoken</strong><p>${doc.languages}</p></div>
+                <div class="card" style="padding:16px; background:var(--bg-soft);"><strong>Consultation Hours</strong><p>${doc.schedule}</p></div>
+              </div>
+
+              <div class="alert-box warning" style="margin-bottom:22px;">
+                <strong>Demo Notice:</strong> This specialist profile and its credentials are fictional demonstration content.
+              </div>
+
+              <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <a href="appointments.html?dept=${doc.departmentId}&doctor=${doc.id}" class="btn btn-primary">Request Appointment with ${doc.name.split(' (')[0]}</a>
+                <a href="departments/${doc.departmentId}.html" class="btn btn-outline">View ${doc.department} Dept</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment Booking | Crea Hospital (Demo)</title>
+  <meta name="description" content="Interactive demonstration appointment request system at Crea Hospital." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main>
+
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Appointment Booking</span></div>
+        <span class="eyebrow demo">Simulated Appointment Request System</span>
+        <h1>Request an Appointment</h1>
+        <p>Follow the steps below to submit a demonstration appointment request. This is a simulated interface and does not create a real clinical appointment.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width:900px;">
+        <div class="stepper" id="bookingStepper">
+          <div class="step-item active">1. Department</div>
+          <div class="step-item">2. Doctor</div>
+          <div class="step-item">3. Date & Time</div>
+          <div class="step-item">4. Patient Details</div>
+          <div class="step-item">5. Demo Confirmation</div>
+        </div>
+
+        <div class="form-card">
+          <form id="appointmentForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bkDept">1. Select Medical Department *</label>
+                <select class="form-control" id="bkDept" required>
+                  <option value="">-- Choose Department --</option>
+                </select>
+                <span class="error-msg">Please select a medical department.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="bkDoctor">2. Select Preferred Doctor *</label>
+                <select class="form-control" id="bkDoctor" required>
+                  <option value="">-- Choose Doctor --</option>
+                </select>
+                <span class="error-msg">Please select a specialist doctor.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="bkDate">3. Select Appointment Date *</label>
+                <input class="form-control" id="bkDate" type="date" required />
+                <span class="error-msg">Please choose a valid future date.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="bkTime">4. Select Preferred Time Slot *</label>
+                <select class="form-control" id="bkTime" required>
+                  <option value="">-- Choose Time Slot --</option>
+                  <option>09:30 AM</option>
+                  <option>10:30 AM</option>
+                  <option>11:30 AM</option>
+                  <option>02:00 PM</option>
+                  <option>03:30 PM</option>
+                  <option>05:00 PM</option>
+                </select>
+                <span class="error-msg">Please choose a preferred time slot.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="bkName">5. Patient Full Name (Demo Only) *</label>
+                <input class="form-control" id="bkName" required placeholder="e.g., Rohan Deshmukh" />
+                <span class="error-msg">Please enter patient name.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="bkPhone">Contact Mobile Number (Demo) *</label>
+                <input class="form-control" id="bkPhone" type="tel" required placeholder="10-digit number" />
+                <span class="error-msg">Please enter a valid 10-digit phone number.</span>
+              </div>
+
+              <div class="form-group full">
+                <label for="bkEmail">Email Address *</label>
+                <input class="form-control" id="bkEmail" type="email" required placeholder="name@example.com" />
+                <span class="error-msg">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-group full">
+                <label for="bkNotes">Brief Reason for Visit (Do NOT enter sensitive real medical records)</label>
+                <textarea class="form-control" id="bkNotes" rows="3" placeholder="e.g., Routine annual checkup (Demo)"></textarea>
+              </div>
+            </div>
+
+            <div class="alert-box warning" style="margin-top:18px;">
+              <strong>Demo Privacy Notice:</strong> Please do not enter real sensitive medical history. Submitting this form simulates an appointment request in your browser only and is <strong>not</strong> a confirmed medical appointment.
+            </div>
+
+            <div style="margin-top:20px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+              <button type="submit" class="btn btn-primary" id="bkSubmitBtn">Submit Demo Appointment Request</button>
+              <a href="patient-portal.html" class="btn btn-outline">View Patient Portal Demo</a>
+            </div>
+
+            <div id="bkErrorBanner" class="alert-box danger" style="display:none;"></div>
+            <div id="bkConfirmation" class="alert-box success" style="display:none;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const D = window.CREA_HOSP_DATA;
+      const deptSel = document.getElementById("bkDept");
+      const docSel = document.getElementById("bkDoctor");
+      const dateEl = document.getElementById("bkDate");
+      const timeEl = document.getElementById("bkTime");
+      const form = document.getElementById("appointmentForm");
+      const submitBtn = document.getElementById("bkSubmitBtn");
+      const errBanner = document.getElementById("bkErrorBanner");
+      const confBox = document.getElementById("bkConfirmation");
+      const steps = document.querySelectorAll("#bookingStepper .step-item");
+
+      // Min date = today
+      const todayStr = new Date().toISOString().split("T")[0];
+      dateEl.min = todayStr;
+
+      D.departments.forEach(d => {
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = d.name;
+        deptSel.appendChild(opt);
+      });
+
+      function populateDoctors(deptId, preselectDocId = "") {
+        docSel.innerHTML = '<option value="">-- Choose Doctor --</option>';
+        const list = deptId ? D.doctors.filter(x => x.departmentId === deptId) : D.doctors;
+        list.forEach(doc => {
+          const opt = document.createElement("option");
+          opt.value = doc.id;
+          opt.textContent = `${doc.name} (${doc.department})`;
+          if (doc.id === preselectDocId) opt.selected = true;
+          docSel.appendChild(opt);
+        });
+      }
+
+      function updateStepper(doneAll = false) {
+        const flags = [
+          Boolean(deptSel.value),
+          Boolean(docSel.value),
+          Boolean(dateEl.value && timeEl.value),
+          Boolean(document.getElementById("bkName").value.trim() && document.getElementById("bkPhone").value.trim()),
+          doneAll
+        ];
+        steps.forEach((el, idx) => {
+          el.classList.remove("active", "done");
+          if (flags[idx]) el.classList.add("done");
+          else if (idx === 0 || flags[idx - 1]) el.classList.add("active");
+        });
+      }
+
+      deptSel.addEventListener("change", () => {
+        populateDoctors(deptSel.value);
+        updateStepper();
+      });
+      [docSel, dateEl, timeEl, document.getElementById("bkName"), document.getElementById("bkPhone")].forEach(el => {
+        el.addEventListener("input", () => updateStepper());
+        el.addEventListener("change", () => updateStepper());
+      });
+
+      // Pre-fill from query params
+      const params = new URLSearchParams(window.location.search);
+      const qDept = params.get("dept") || "";
+      const qDoc = params.get("doctor") || "";
+      if (qDept) deptSel.value = qDept;
+      populateDoctors(qDept, qDoc);
+      updateStepper();
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        errBanner.style.display = "none";
+        confBox.style.display = "none";
+
+        let valid = true;
+        form.querySelectorAll("[required]").forEach(field => {
+          const grp = field.closest(".form-group");
+          const val = field.value.trim();
+          let ok = val.length > 0;
+          if (ok && field.type === "email") ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          if (ok && field.type === "tel") ok = /^[0-9+\-\s]{10,15}$/.test(val);
+          if (ok && field.type === "date") ok = val >= todayStr;
+          grp.classList.toggle("has-error", !ok);
+          field.classList.toggle("error", !ok);
+          if (!ok) valid = false;
+        });
+
+        if (!valid) {
+          errBanner.textContent = "Please review the highlighted fields before submitting your demo appointment request.";
+          errBanner.style.display = "block";
+          return;
+        }
+
+        // Loading state simulation
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Processing Demo Request...";
+
+        setTimeout(() => {
+          const deptObj = D.departments.find(d => d.id === deptSel.value);
+          const docObj = D.doctors.find(d => d.id === docSel.value);
+          const refId = "DEMO-" + Math.floor(10000 + Math.random() * 90000);
+          const record = {
+            id: refId,
+            patient: document.getElementById("bkName").value.trim() + " (Demo)",
+            dept: deptObj ? deptObj.name : deptSel.value,
+            doctor: docObj ? docObj.name : docSel.value,
+            date: dateEl.value,
+            time: timeEl.value,
+            status: "Pending"
+          };
+
+          // Persist to session/local demo store for Portal & Admin demo preview
+          try {
+            const existing = JSON.parse(localStorage.getItem("crea_hosp_demo_requests") || "[]");
+            existing.unshift(record);
+            localStorage.setItem("crea_hosp_demo_requests", JSON.stringify(existing.slice(0, 15)));
+          } catch (_) {}
+
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Submit Demo Appointment Request";
+          updateStepper(true);
+
+          confBox.innerHTML = `
+            <strong>Demo Request Submitted (Reference: ${refId})</strong><br/>
+            Department: <strong>${record.dept}</strong> • Doctor: <strong>${record.doctor}</strong><br/>
+            Preferred Slot: <strong>${record.date} at ${record.time}</strong><br/>
+            <span style="display:block; margin-top:6px; font-size:0.86rem;">
+              Note: This is a simulated demonstration confirmation and NOT a real confirmed medical appointment. You can view this demo request in the <a href="admin-dashboard.html" style="text-decoration:underline; font-weight:700;">Admin Dashboard Demo</a>.
+            </span>
+          `;
+          confBox.style.display = "block";
+          form.reset();
+          populateDoctors("");
+        }, 700);
+      });
+    });
+  </script>
+</body>
+</html>
