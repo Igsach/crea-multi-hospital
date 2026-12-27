@@ -26,7 +26,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "cardiology",
       name: "Cardiology",
-      icon: "❤️",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/></svg>",
       short: "Comprehensive preventive, diagnostic, and interventional heart care (Demo).",
       img: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=900&q=80",
       intro: "The Department of Cardiology at Crea Hospital (Demo) is designed to showcase integrated cardiac evaluation, non-invasive diagnostics, and heart-health management in a patient-first setting.",
@@ -41,7 +41,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "neurology",
       name: "Neurology",
-      icon: "🧠",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z\"/><path d=\"M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z\"/></svg>",
       short: "Evaluation and management for brain, spine, and nerve disorders (Demo).",
       img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=900&q=80",
       intro: "Crea Hospital's Neurology Department (Demo) demonstrates multidisciplinary care for headaches, stroke follow-up, epilepsy, movement disorders, and neuro-rehabilitation.",
@@ -56,7 +56,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "orthopaedics",
       name: "Orthopaedics",
-      icon: "🦴",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z\"/></svg>",
       short: "Bone, joint, sports injury, and mobility restoration care (Demo).",
       img: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80",
       intro: "The Orthopaedics Department (Demo) focuses on musculoskeletal health, joint preservation, fracture care, sports injury rehabilitation, and posture ergonomics.",
@@ -71,7 +71,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "paediatrics",
       name: "Paediatrics",
-      icon: "👶",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 1 0-16 0\"/></svg>",
       short: "Compassionate infant, child, and adolescent healthcare (Demo).",
       img: "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80",
       intro: "Our Paediatrics Wing (Demo) creates a calm, child-friendly space for routine growth tracking, immunizations, newborn guidance, and acute childhood illness care.",
@@ -86,7 +86,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "gynaecology",
       name: "Gynaecology",
-      icon: "🌸",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 16.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 1 1 12 7.5a4.5 4.5 0 1 1 4.5 4.5 4.5 4.5 0 1 1-4.5 4.5\"/></svg>",
       short: "Comprehensive women's health, maternity, and preventive care (Demo).",
       img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=900&q=80",
       intro: "The Department of Obstetrics & Gynaecology (Demo) supports women across every stage of life with respectful, private, and evidence-informed clinical services.",
@@ -101,7 +101,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "dermatology",
       name: "Dermatology",
-      icon: "✨",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z\"/></svg>",
       short: "Clinical skin, hair, nail, and allergy dermatology services (Demo).",
       img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=80",
       intro: "Our Dermatology Department (Demo) addresses acute and chronic skin conditions, paediatric dermatology, allergy patch testing, and scalp health with clinical precision.",
@@ -115,7 +115,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "oncology",
       name: "Oncology",
-      icon: "🎗️",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2 3.22Z\"/><path d=\"m12 18 2.57-3.5\"/><path d=\"M6.243 9.016a7 7 0 0 1 11.507-.009\"/><path d=\"M9.35 14.53 12 11.22\"/><path d=\"M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z\"/></svg>",
       short: "Multidisciplinary cancer screening, navigation, and supportive care (Demo).",
       img: "https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&w=900&q=80",
       intro: "Crea Hospital's Oncology Unit (Demo) showcases coordinated tumour-board reviews, early screening programs, day-care infusion comfort, and psycho-oncology support.",
@@ -129,7 +129,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "general-medicine",
       name: "General Medicine",
-      icon: "🩺",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3\"/><path d=\"M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4\"/><circle cx=\"20\" cy=\"10\" r=\"2\"/></svg>",
       short: "Primary adult care, chronic disease management, and preventive health (Demo).",
       img: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=900&q=80",
       intro: "Internal & General Medicine (Demo) serves as the cornerstone of adult care—managing diabetes, thyroid conditions, fevers, infections, and comprehensive preventive checkups.",
@@ -143,7 +143,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "ent",
       name: "ENT",
-      icon: "👂",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0\"/><path d=\"M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4\"/></svg>",
       short: "Ear, nose, throat, sinus, hearing, and voice care (Demo).",
       img: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=900&q=80",
       intro: "Our ENT (Otorhinolaryngology) Department (Demo) offers comprehensive diagnostics for sinusitis, hearing evaluations, balance disorders, tonsillitis, and voice care.",
@@ -157,7 +157,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "gastroenterology",
       name: "Gastroenterology",
-      icon: "🫁",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v8\"/><path d=\"M12 12c-2-2-6-3-8 1s-1 7 2 7 5-2 6-8Z\"/><path d=\"M12 12c2-2 6-3 8 1s1 7-2 7-5-2-6-8Z\"/></svg>",
       short: "Digestive, liver, pancreatic, and endoscopic healthcare (Demo).",
       img: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=900&q=80",
       intro: "The Gastroenterology Department (Demo) addresses acid reflux, IBS, liver wellness, nutritional malabsorption, and diagnostic endoscopy in a comfortable clinical setting.",
@@ -171,7 +171,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "urology",
       name: "Urology",
-      icon: "🔬",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18h8\"/><path d=\"M3 22h18\"/><path d=\"M14 22a7 7 0 1 0 0-14h-1\"/><path d=\"M9 14h2\"/><path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\"/><path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/></svg>",
       short: "Urinary tract, kidney stone, and men's urologic health (Demo).",
       img: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=900&q=80",
       intro: "Our Urology Department (Demo) provides confidential, modern evaluation for kidney stones, urinary tract health, prostate wellness, and minimally invasive urologic care.",
@@ -185,7 +185,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "nephrology",
       name: "Nephrology",
-      icon: "💧",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z\"/></svg>",
       short: "Kidney wellness, hypertension, and renal care management (Demo).",
       img: "https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=900&q=80",
       intro: "The Nephrology Department (Demo) specializes in early detection of kidney disease, diabetic kidney protection, electrolyte balance, and structured renal nutrition support.",
@@ -199,7 +199,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "pulmonology",
       name: "Pulmonology",
-      icon: "🌬️",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2\"/><path d=\"M9.6 4.6A2 2 0 1 1 11 8H2\"/><path d=\"M12.6 19.4A2 2 0 1 0 14 16H2\"/></svg>",
       short: "Respiratory, asthma, allergy, and sleep wellness care (Demo).",
       img: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=80",
       intro: "Our Pulmonology & Respiratory Medicine Department (Demo) focuses on asthma control, COPD care, allergy evaluation, post-infection lung recovery, and sleep medicine.",
@@ -213,7 +213,7 @@ window.CREA_HOSP_DATA = {
     {
       id: "emergency-medicine",
       name: "Emergency Medicine",
-      icon: "🚑",
+      icon: "<svg class=\"icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 10H6\"/><path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/><path d=\"M8 8v4\"/><path d=\"M9 18h6\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/></svg>",
       short: "Simulated 24×7 triage, trauma readiness, and acute care showcase (Demo).",
       img: "https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=900&q=80",
       intro: "IMPORTANT DEMO NOTICE: Crea Hospital is a fictional demonstration website and does not provide real emergency medical services. In a real medical emergency, please call your local emergency number (e.g., 108 / 112 in India) immediately.",

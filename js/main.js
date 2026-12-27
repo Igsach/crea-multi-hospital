@@ -34,12 +34,36 @@
       <div class="emergency-bar">
         <div class="container emergency-bar-inner">
           <div class="emergency-bar-left">
-            <span class="emergency-badge">🚨 DEMO EMERGENCY: ${h.emergencyPhone}</span>
+            <span class="emergency-badge"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> DEMO EMERGENCY: ${h.emergencyPhone}</span>
             <span>OPD Appointments: ${h.appointmentPhone}</span>
           </div>
           <div class="emergency-bar-right">
-            <a href="${link('patient-portal.html')}">👤 Patient Portal (Demo)</a>
-            <a href="${link('admin-dashboard.html')}">⚙️ Admin Dashboard (Demo)</a>
+            <a href="${link('patient-portal.html')}"><svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Patient Portal (Demo)</a>
+            <a href="${link('admin-dashboard.html')}"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Admin Dashboard (Demo)</a>
+          </div>
+        </div>
+        <div class="top-bar-marquee" aria-label="Emergency helpline and portal links">
+          <div class="top-bar-marquee-track">
+            <span class="top-bar-marquee-group">
+              <span class="top-bar-marquee-item"><span class="emergency-badge"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> DEMO EMERGENCY: ${h.emergencyPhone}</span></span>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <span class="top-bar-marquee-item">OPD Appointments: ${h.appointmentPhone}</span>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <a class="top-bar-marquee-item" href="${link('patient-portal.html')}"><svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Patient Portal (Demo)</a>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <a class="top-bar-marquee-item" href="${link('admin-dashboard.html')}"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Admin Dashboard (Demo)</a>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+            </span>
+            <span class="top-bar-marquee-group" aria-hidden="true">
+              <span class="top-bar-marquee-item"><span class="emergency-badge"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> DEMO EMERGENCY: ${h.emergencyPhone}</span></span>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <span class="top-bar-marquee-item">OPD Appointments: ${h.appointmentPhone}</span>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <a class="top-bar-marquee-item" href="${link('patient-portal.html')}" tabindex="-1"><svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Patient Portal (Demo)</a>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+              <a class="top-bar-marquee-item" href="${link('admin-dashboard.html')}" tabindex="-1"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Admin Dashboard (Demo)</a>
+              <span class="top-bar-marquee-sep" aria-hidden="true"></span>
+            </span>
           </div>
         </div>
       </div>
@@ -58,7 +82,7 @@
             <div class="nav-item"><a class="nav-link ${active('index.html')}" href="${link('index.html')}">Home</a></div>
 
             <div class="nav-item">
-              <a class="nav-link" href="${link('about.html')}">About ▾</a>
+              <a class="nav-link" href="${link('about.html')}">About <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
               <div class="dropdown-menu">
                 <a class="dropdown-link ${active('about.html')}" href="${link('about.html')}">About Hospital</a>
                 <a class="dropdown-link ${active('leadership.html')}" href="${link('leadership.html')}">Leadership & Management</a>
@@ -68,7 +92,7 @@
             </div>
 
             <div class="nav-item">
-              <a class="nav-link" href="${link('departments.html')}">Clinical Care ▾</a>
+              <a class="nav-link" href="${link('departments.html')}">Clinical Care <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
               <div class="dropdown-menu">
                 <a class="dropdown-link ${active('departments.html')}" href="${link('departments.html')}">All 14 Medical Departments</a>
                 <a class="dropdown-link ${active('doctors.html')}" href="${link('doctors.html')}">Doctors Directory</a>
@@ -78,7 +102,7 @@
             </div>
 
             <div class="nav-item">
-              <a class="nav-link" href="${link('patient-info.html')}">Patients ▾</a>
+              <a class="nav-link" href="${link('patient-info.html')}">Patients <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
               <div class="dropdown-menu">
                 <a class="dropdown-link ${active('patient-info.html')}" href="${link('patient-info.html')}">Patient Information</a>
                 <a class="dropdown-link ${active('insurance.html')}" href="${link('insurance.html')}">Insurance & TPA</a>
@@ -94,7 +118,7 @@
           <div class="nav-actions">
             <a href="${link('doctors.html')}" class="btn btn-outline btn-sm">Find a Doctor</a>
             <a href="${link('appointments.html')}" class="btn btn-primary btn-sm">Book Appointment</a>
-            <button type="button" class="mobile-toggle" id="mobileMenuOpen" aria-label="Open navigation menu">☰</button>
+            <button type="button" class="mobile-toggle" id="mobileMenuOpen" aria-label="Open navigation menu"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
           </div>
         </div>
       </header>
@@ -103,7 +127,7 @@
         <div class="mobile-drawer-panel">
           <div class="mobile-drawer-header">
             <strong>Crea Hospital (Demo)</strong>
-            <button type="button" class="btn btn-sm btn-outline" id="mobileMenuClose" aria-label="Close menu">✕</button>
+            <button type="button" class="btn btn-sm btn-outline" id="mobileMenuClose" aria-label="Close menu"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
           </div>
           <a class="mobile-nav-link" href="${link('index.html')}">Home</a>
           <div class="mobile-section-label">Hospital</div>
@@ -187,8 +211,8 @@
                 <a href="${link('contact.html')}">Contact Us</a>
                 <a href="${link('privacy.html')}">Privacy Policy</a>
                 <a href="${link('disclaimer.html')}">Medical Disclaimer</a>
-                <span style="margin-top:6px;">📍 ${h.address}</span>
-                <span>🚨 ${h.emergencyPhone}</span>
+                <span style="margin-top:6px;"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> ${h.address}</span>
+                <span><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> ${h.emergencyPhone}</span>
               </div>
             </div>
           </div>
@@ -201,7 +225,7 @@
       </footer>
 
       <a class="emergency-float" href="${link('departments/emergency-medicine.html')}" aria-label="Emergency Care Information (Demo)">
-        <span>🚨 Emergency Info (Demo)</span>
+        <span><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Emergency Info (Demo)</span>
       </a>
     `;
   }
@@ -275,7 +299,7 @@
             <p style="color:var(--text-muted); margin-bottom:18px;">${dept.intro}</p>
             <div class="card" style="background:var(--light-blue); border-color:#BFDBFE;">
               <h4 style="margin-bottom:6px;">Consultation Schedule & Location (Demo)</h4>
-              <p style="color:var(--navy); font-weight:600;">🕒 ${dept.consultation}</p>
+              <p style="color:var(--navy); font-weight:600;"><svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${dept.consultation}</p>
             </div>
             <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:22px;">
               <a href="${link('appointments.html')}?dept=${dept.id}" class="btn btn-primary">Request ${dept.name} Appointment</a>
